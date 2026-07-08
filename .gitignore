@@ -1,0 +1,23 @@
+# === Java & Maven Target Folders ===
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# === Allure Raw Data & Compiled Webpages ===
+allure-results/
+allure-report/
+.allure/
+
+# === IDE Configurations & Project Metadata ===
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+# === TestNG Core Execution Outputs ===
+test-output/
