@@ -45,8 +45,13 @@ public class LoginUser extends pageObjects.LoginUser {
         clickOnFirstButtonByText("Execute");
 
         //Fetch the password using JsonPath
-        Allure.step("Fetch the password using JsonPath");
-        String password = jsonResponse(getResponse(), "password");
+        String password = (jsonResponse(getResponse(), "password") == null) ? "Username deleted." : jsonResponse(getResponse(), "password").replaceAll("[a-zA-Z]", "*");
+        Allure.step("Fetch the password using JsonPath", () -> {
+            if (password.equals("Username deleted.")) {
+                Assert.fail("Username has been deleted.");
+            }
+            System.out.println(password);
+        });
 
         //Login using RestAssured
         Allure.step("Login using RestAssured");
